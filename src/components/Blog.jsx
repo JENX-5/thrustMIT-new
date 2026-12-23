@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = import.meta.env.VITE_DATABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
 
@@ -53,6 +53,10 @@ const Blog = ({ Header, Footer, onNavigateHome, headerProps }) => {
   }, []);
 
   const fetchArticles = async () => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       const { data, error } = await supabase
@@ -70,7 +74,7 @@ const Blog = ({ Header, Footer, onNavigateHome, headerProps }) => {
   };
 
   const handlePasswordSubmit = () => {
-    if (password === ADMIN_PASSWORD) {
+    if (ADMIN_PASSWORD && password === ADMIN_PASSWORD) {
       setAuthenticated(true);
       setShowPasswordPrompt(false);
       

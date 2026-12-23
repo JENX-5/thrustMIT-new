@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Facebook, Twitter, Instagram, Linkedin, Github, Mail } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
+import { teamMembers } from '../data/teamMembers';
 
 const Alumni = ({ Header, Footer, initialYear, onNavigateHome, headerProps, onScrollToSection, onNavigateToRocketWiki, onNavigateToBlog }) => {
-  const [selectedYear, setSelectedYear] = useState(initialYear || '2025');
+  const [selectedYear, setSelectedYear] = useState(initialYear || '2026');
   const [hoveredAlumni, setHoveredAlumni] = useState(null);
 
   // Update selected year when initialYear prop changes
@@ -23,6 +24,28 @@ const Alumni = ({ Header, Footer, initialYear, onNavigateHome, headerProps, onSc
   }, []);
 
   const alumniData = {
+    '2026': {
+      tagline: 'thrustMIT team members and subsystem leads, 2025–26',
+      members: teamMembers
+        .filter(member => member.id <= 22)
+        .map(member => ({
+          id: member.id,
+          name: member.name,
+          image: member.image,
+          atThrustMIT: member.role === 'Senior Member'
+            ? `${{
+                aero: 'Aerodynamics',
+                avionics: 'Avionics',
+                payload: 'Payload',
+                propulsion: 'Propulsion',
+                structures: 'Structures',
+                management: 'Management'
+              }[member.tag]} Member`
+            : member.role,
+          currentWork: '',
+          socials: member.socials
+        }))
+    },
     '2025': {
       members: [
         {
@@ -1153,7 +1176,7 @@ const Alumni = ({ Header, Footer, initialYear, onNavigateHome, headerProps, onSc
     }
   };
 
-  const years = ['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
+  const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
 
   const SocialIcon = ({ type, url }) => {
     const icons = {
