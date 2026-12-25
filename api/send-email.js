@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   try {
     await sendEmail({
       sender: { name, email: 'noreply@thrustmit.in' },
-      to: [{ email: 'management@thrustmit.in', name: 'thrustMIT Team' }],
+      to: [{ email: 'team.manager@thrustmit.in', name: 'thrustMIT Team' }],
       replyTo: { email, name },
       subject: `New Contact Form Message from ${name}`,
       htmlContent: `
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
             <div style="background:white;padding:20px;border-radius:5px;border-left:4px solid #2563eb;margin:20px 0;color:#333">
               <strong>Your message:</strong><br><br>${message.replace(/\n/g, '<br>')}
             </div>
-            <p style="color:#333">Our team typically responds within 24-48 hours. If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:management@thrustmit.in" style="color:#2563eb">management@thrustmit.in</a>.</p>
+            <p style="color:#333">Our team typically responds within 24-48 hours. If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:team.manager@thrustmit.in" style="color:#2563eb">team.manager@thrustmit.in</a>.</p>
             <p style="color:#333">Best regards,<br><strong>The thrustMIT Team</strong></p>
             <div style="text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid #ddd;color:#666;font-size:12px">
               <p>This is an automated confirmation email from thrustMIT</p>

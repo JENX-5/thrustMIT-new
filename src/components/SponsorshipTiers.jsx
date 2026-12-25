@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Rocket, Zap, Flame, Star, Check } from 'lucide-react';
+import { Rocket, Zap, Flame, Check } from 'lucide-react';
 
 const SponsorshipTiers = () => {
   const [selectedTier, setSelectedTier] = useState(null);
@@ -20,14 +20,13 @@ const SponsorshipTiers = () => {
       gradient: 'from-blue-600 to-blue-800',
       glow: 'shadow-blue-600/50',
       deliverables: [
-        'Logo on Website Sponsors Page',
-        'Individual Social Media Thank You Post',
-        'Logo on Team T-Shirts / Apparel: Small',
-        'Logo on Competition Banners: Small',
-        'Logo on Rocket: Small'
+        'Logo on website',
+        'Shoutout on socials',
+        'Logo on team apparel (S)',
+        'Logo on banners (S)',
+        'Logo on rocket (S)'
       ],
-      price: '₹20k – ₹50k',
-      description: 'Start your journey with us'
+      price: '₹20K – ₹50K'
     },
     {
       name: 'Transonic Partner',
@@ -35,18 +34,16 @@ const SponsorshipTiers = () => {
       gradient: 'from-blue-600 to-blue-800',
       glow: 'shadow-blue-600/50',
       deliverables: [
-        'Logo on Website Sponsors Page',
-        'Individual Social Media Thank You Post',
-        'Logo Placement on Livestream Overlay',
-        'Dedicated Blog Post and Collaboration Instagram Reel',
-        'Logo on Team T-Shirts / Apparel: Medium',
-        'Logo on Competition Banners: Medium',
-        'Logo on Rocket: Medium'
+        'Logo on website',
+        'Shoutout on socials',
+        'Logo on team apparel (M)',
+        'Logo on banners (M)',
+        'Logo on rocket (M)',
+        'Logo on livestream',
+        'Dedicated Insta reel'
       ],
-      price: '₹50k – ₹1L',
-      description: 'Breaking the sound barrier of innovation',
-      featured: true,
-      premium: true
+      price: '₹50K – ₹1L',
+      featured: true
     },
     {
       name: 'Supersonic Partner',
@@ -54,19 +51,17 @@ const SponsorshipTiers = () => {
       gradient: 'from-blue-600 to-blue-800',
       glow: 'shadow-blue-600/50',
       deliverables: [
-        'Logo on Website Sponsors Page',
-        'Individual Social Media Thank You Post',
-        'Logo Placement on Livestream Overlay',
-        'Dedicated Blog Post and Collaboration Instagram Reel',
-        'LinkedIn Article / Post Mention',
-        'Logo on Team T-Shirts / Apparel: Large',
-        'Logo on Competition Banners: Large',
-        'Logo on Rocket: Large',
-        'Featured in Project Video / Team Documentary',
-        '"Presented By" Tagline in Project Videos'
+        'Logo on website',
+        'Shoutout on socials',
+        'Logo on team apparel (L)',
+        'Logo on banners (L)',
+        'Logo on rocket (L)',
+        'Logo on livestream',
+        'Dedicated Insta reel',
+        '“Presented by” tagline in videos',
+        'Feature in team documentary'
       ],
-      price: '₹1L+',
-      description: 'Accelerating beyond expectations'
+      price: '₹1L+'
     },
     {
       name: 'Travel Partner',
@@ -74,20 +69,18 @@ const SponsorshipTiers = () => {
       gradient: 'from-purple-600 to-purple-800',
       glow: 'shadow-purple-600/50',
       deliverables: [
-        'Logo on Website Sponsors Page',
-        'Individual Social Media Thank You Post',
-        'Logo Placement on Livestream Overlay',
-        'Dedicated Blog Post and Collaboration Instagram Reel',
-        'LinkedIn Article / Post Mention',
-        'Logo on Team T-Shirts / Apparel: Large',
-        'Logo on Competition Banners: Large',
-        'Logo on Rocket: Large',
-        'Featured in Project Video / Team Documentary',
-        '"Presented By" Tagline in Project Videos',
-        '"Official Partner" Mention in Public Events'
+        'Official partner mention',
+        'Logo on website',
+        'Shoutout on socials',
+        'Logo on team apparel (L)',
+        'Logo on banners (L)',
+        'Logo on rocket (L)',
+        'Logo on livestream',
+        'Dedicated Insta reel',
+        '“Presented by” tagline in videos',
+        'Feature in team documentary'
       ],
-      price: 'Custom Package',
-      description: 'Complete partnership experience'
+      price: 'Custom Package'
     }
   ];
 
@@ -136,16 +129,6 @@ const SponsorshipTiers = () => {
                 onMouseLeave={() => setHoveredTier(null)}
                 onClick={() => setSelectedTier(isSelected ? null : tier.name)}
               >
-                {/* Premium Badge */}
-                {tier.premium && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold flex items-center gap-1" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                      <Star size={12} fill="currentColor" />
-                      most popular
-                    </div>
-                  </div>
-                )}
-
                 {/* Card */}
                 <div
                   className={`relative h-full bg-gradient-to-br from-gray-900/80 via-black/80 to-gray-900/80 backdrop-blur-xl border rounded-3xl overflow-hidden transition-all duration-700 cursor-pointer ${
@@ -165,9 +148,6 @@ const SponsorshipTiers = () => {
                     <h3 className="text-3xl font-bold text-center mb-2" style={{ fontFamily: 'Orbitron, sans-serif' }}>
                       {tier.name}
                     </h3>
-                    <p className="text-gray-400 text-center text-sm mb-4" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>
-                      {tier.description}
-                    </p>
                     <div className={`text-center text-sm font-bold bg-gradient-to-r ${tier.gradient} bg-clip-text text-transparent`} style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600, letterSpacing: '0.05em' }}>
                       {tier.price}
                     </div>
@@ -247,10 +227,10 @@ const SponsorshipTiers = () => {
                 <tbody>
                   <tr className="border-b-2 border-gray-700/50 bg-gray-900/50">
                     <td className="p-6 text-gray-300 font-semibold" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>Suggested Contribution</td>
-                    <td className="p-6 text-center text-blue-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>₹20k – ₹50k</td>
-                    <td className="p-6 text-center text-blue-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>₹50k – ₹1L</td>
+                    <td className="p-6 text-center text-blue-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>₹20K – ₹50K</td>
+                    <td className="p-6 text-center text-blue-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>₹50K – ₹1L</td>
                     <td className="p-6 text-center text-blue-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>₹1L+</td>
-                    <td className="p-6 text-center text-purple-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>Custom</td>
+                    <td className="p-6 text-center text-purple-600 font-bold text-lg" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>Custom Package</td>
                   </tr>
                   <tr className="bg-green-900/20">
                     <td colSpan="5" className="p-4 text-blue-600 font-bold text-sm" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>
@@ -258,37 +238,30 @@ const SponsorshipTiers = () => {
                     </td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on Website Sponsors Page</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on website</td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Individual Social Media Thank You Post</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Shoutout on socials</td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo Placement on Livestream Overlay</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on livestream</td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Dedicated Blog Post and Collaboration Instagram Reel</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Dedicated Insta reel</td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
-                    <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
-                    <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
-                  </tr>
-                  <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>LinkedIn Article / Post Mention</td>
-                    <td className="p-6 text-center"></td>
-                    <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
                   </tr>
@@ -299,21 +272,21 @@ const SponsorshipTiers = () => {
                     </td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on Team T-Shirts / Apparel</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on team apparel</td>
                     <td className="p-6 text-center text-blue-600">Small</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Medium</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Large</td>
                     <td className="p-6 text-center text-purple-600 font-semibold">Large</td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on Competition Banners</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on banners</td>
                     <td className="p-6 text-center text-blue-600">Small</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Medium</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Large</td>
                     <td className="p-6 text-center text-purple-600 font-semibold">Large</td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on Rocket</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Logo on rocket</td>
                     <td className="p-6 text-center text-blue-600">Small</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Medium</td>
                     <td className="p-6 text-center text-blue-600 font-semibold">Large</td>
@@ -326,7 +299,7 @@ const SponsorshipTiers = () => {
                     </td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Featured in Project Video / Team Documentary</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Feature in team documentary</td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
@@ -339,14 +312,14 @@ const SponsorshipTiers = () => {
                     </td>
                   </tr>
                   <tr className="border-b border-gray-800/30 hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>"Presented By" Tagline in Project Videos</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>“Presented by” tagline in videos</td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-blue-600" /></td>
                     <td className="p-6 text-center"><Check size={20} className="inline text-purple-600" /></td>
                   </tr>
                   <tr className="hover:bg-white/5 transition-colors duration-200">
-                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>"Official Partner" Mention in Public Events</td>
+                    <td className="p-6 text-gray-300" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Official partner mention</td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"></td>
                     <td className="p-6 text-center"></td>

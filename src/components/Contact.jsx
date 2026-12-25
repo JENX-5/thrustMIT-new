@@ -323,7 +323,7 @@ if (response.ok) {
                 <Mail className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-semibold mb-1" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Email</p>
-                  <p className="text-gray-400" style={{ fontFamily: 'Rajdhani, sans-serif' }}>management@thrustmit.in</p>
+                  <p className="text-gray-400" style={{ fontFamily: 'Rajdhani, sans-serif' }}>team.manager@thrustmit.in</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -337,7 +337,7 @@ if (response.ok) {
                 <Phone className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-semibold mb-1" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Phone</p>
-                  <p className="text-gray-400" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Team Leader: +91 9881032081<br/>Team Manager: +91 9920511275</p>
+                  <p className="text-gray-400" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Team Leader: +91 74113 98801<br/>Team Manager: +91 70224 66218</p>
                 </div>
               </div>
             </div>
