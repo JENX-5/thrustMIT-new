@@ -286,7 +286,7 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
 
                   <div className="bg-gradient-to-br from-gray-900/80 to-black/80 border border-white/10 rounded-xl p-4 hover:border-blue-600/50 transition-all">
                     <p className="text-gray-400 text-xs mb-1" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 400 }}>Diameter</p>
-                    <p className="text-2xl font-bold text-blue-600" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>{project.details.totalDiameter}</p>
+                    <p className="text-xl md:text-2xl font-bold text-blue-600" style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}>{project.id === 'varuna' ? '128 mm' : project.details.totalDiameter}</p>
                   </div>
 
                   <div className="bg-gradient-to-br from-gray-900/80 to-black/80 border border-white/10 rounded-xl p-4 hover:border-blue-600/50 transition-all">
