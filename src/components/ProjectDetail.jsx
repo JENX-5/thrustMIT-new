@@ -4,9 +4,30 @@ import { Rocket, Clock, Users, MapPin, ChevronRight, ArrowLeft, Gauge, Zap, Pack
 const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateToProjects, onNavigateToProject, headerProps, onScrollToSection, onNavigateToRocketWiki, onNavigateToBlog }) => {
   const projects = [
     {
+      id: 'varuna',
+      name: 'Varuna',
+      category: 'SRAD',
+      description: "Varuna is thrustMIT's current SRAD rocket project, powered by the Kali N3513 motor. It reached an altitude of 9,800 ft.",
+      image: 'placeholder',
+      details: {
+        maxAltitude: '9,800 ft',
+        duration: '2025-26',
+        height: 'TBA',
+        diameter: 'TBA',
+        wetMass: 'TBA',
+        motor: 'Kali N3513',
+        payload: 'TBA',
+        totalLength: 'TBA',
+        totalDiameter: 'TBA',
+        totalWeight: 'TBA',
+        category: 'SRAD',
+        achievement: '9,800 ft altitude'
+      }
+    },
+    {
       id: 'vayuvega',
-      name: 'Vayuvega', 
-      category: '30K COTS', 
+      name: 'Vayuvega',
+      category: '30K COTS',
       description: "Vayuvega was thrustMIT's latest project and second 30K COTS class rocket, launched at the 2025 IREC. Vayuvega achieved an apogee of 29,432 feet and was subsequently recovered with no damage to the airframe and systems. Vayuvega featured a payload experiment aiming to validate real-time visual tracking in extreme flight conditions, for which the team won the 2nd Place Prize in the SDL Payload Challenge. Project Vayuvega is our most successful rocket yet, achieving 4th position in the 30K COTS category and 22nd overall at the 2025 IREC.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/vayuvega_Uo8rkzyzy.png?updatedAt=1753918489502',
       reportUrl: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/technical-report/Vayuvega.pdf',
@@ -25,10 +46,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: '4th in 30K COTS, 2nd Place SDL Payload Challenge'
       }
     },
-    { 
+    {
       id: 'agniastra',
-      name: 'AgniAstra', 
-      category: '30K COTS', 
+      name: 'AgniAstra',
+      category: '30K COTS',
       description: "AgniAstra was thrustMIT's debut entry in the 2024 Spaceport America Cup under the 30K COTS category. Featuring a glass fibre and carbon fibre airframe with an Aluminium 6061 internal structure, it carried a CanSat payload to conduct real-time pose estimation via computer vision. The SRAD modular flight computer managed recovery, data logging, and telemetry. Project AgniAstra ranked as Asia's top 30K COTS team.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/rocket%20render%20thrustmit_TNOILvtU5.png?updatedAt=1753908331004',
       reportUrl: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/technical-report/agniastra.pdf',
@@ -47,10 +68,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: "Asia's Top 30K COTS Team"
       }
     },
-    { 
+    {
       id: 'altair',
-      name: 'Altair', 
-      category: '10K COTS', 
+      name: 'Altair',
+      category: '10K COTS',
       description: "Altair was thrustMIT's 10K COTS submission to the 2023 Spaceport America Cup. The rocket featured leading-edge extended fins and crankshaft-airbrakes to optimize flow separation. Project Altair was our most accurate launch with a 0.51% percentage error in apogee, reaching 10,331 ft.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/altair_IoG2kLg-73.png?updatedAt=1753914870160',
       reportUrl: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/technical-report/Altair.pdf',
@@ -69,10 +90,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: '0.51% Apogee Error'
       }
     },
-    { 
+    {
       id: 'rayquaza',
-      name: 'Rayquaza', 
-      category: '10K COTS', 
+      name: 'Rayquaza',
+      category: '10K COTS',
       description: "Rayquaza was thrustMIT's 4th developed rocket and project entry to the 2022 Spaceport America Cup. Comprising a carbon fibre airframe and Aluminium 6063 internal structure, Project Rayquaza was our first ever rocket to reach 10,000 ft. Rayquaza came 4th in the James Barrowman Award with a percentage error of less than 0.3%.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/rayquaza_2-xs2pG3B.png?updatedAt=1753914869235',
       reportUrl: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/technical-report/rayquaza.pdf',
@@ -91,10 +112,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: '4th James Barrowman Award'
       }
     },
-    { 
+    {
       id: 'phoenix',
-      name: 'Phoenix', 
-      category: '10K COTS', 
+      name: 'Phoenix',
+      category: '10K COTS',
       description: "Phoenix was thrustMIT's 3rd rocket and official entry to the 2021 Spaceport America Cup. With a carbon fibre airframe and glass fibre Avionics Bay, the rocket featured a functional payload experiment aiming to accurately measure and log vibrations experienced by a CanSat during flight using a piezoelectric transducer. Project Phoenix achieved 7th position in the 10K COTS category and 16th position overall.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/phoenix_8Nh7jG9bA_8isaJXVLu.png?updatedAt=1753914869369',
       details: {
@@ -112,10 +133,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: '7th in 10K COTS, 16th Overall'
       }
     },
-    { 
+    {
       id: 'arya',
-      name: 'Arya', 
-      category: 'Sounding Rocket', 
+      name: 'Arya',
+      category: 'Sounding Rocket',
       description: "Arya, launched at the 2019 Spaceport America Cup, was our 2nd rocket made entirely out of carbon fibre with a target apogee of 3 km. It featured Aluminium 6061-T6 bulkheads and centering rings. The team successfully launched Lapwing II, a subscale rocket used to test recovery systems. Project Arya featured an in-house reefing mechanism to optimize recovery operations.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/arya_K-kwONsP_.png?updatedAt=1753914869619',
       details: {
@@ -133,10 +154,10 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
         achievement: 'Carbon Fibre Construction'
       }
     },
-    { 
+    {
       id: 'vyom',
-      name: 'Vyom', 
-      category: 'Debut Rocket', 
+      name: 'Vyom',
+      category: 'Debut Rocket',
       description: "Vyom was our first rocket, launched at the 2018 Spaceport America Cup. It featured a glass fibre airframe, couplers and fin attachments, and a nose tip made of ABS. It reached an apogee of 1.2 km. Project Vyom won the Best Debutant Award at the 2018 SA Cup.",
       image: 'https://ik.imagekit.io/wns4q4r9n2/Projects/Renders/vyom_hcjagHclU_JJM559muPW.png?updatedAt=1753914869355',
       reportUrl: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/technical-report/Vyom.pdf',
@@ -202,76 +223,6 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
             Back to Projects
           </button>
         </div>
-      </div>
-    );
-  }
-
-  // Coming Soon Page for Varuna
-  if (project.comingSoon) {
-    return (
-      <div className="min-h-screen bg-black text-white relative overflow-hidden">
-        {/* Fullscreen Background Video */}
-        <div className="fixed inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src="../video/vid2.mp4" type="video/mp4" />
-          </video>
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10">
-          <Header {...headerProps} />
-
-          {/* Hero Section */}
-          <section className="relative min-h-screen flex items-center px-4 pt-32 md:pt-40 overflow-hidden">
-            <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                  
-                  <h1 className="text-5xl md:text-7xl font-bold mb-6 drop-shadow-2xl" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                    {project.name}
-                  </h1>
-                  
-                  <div className="inline-block bg-blue-600/30 backdrop-blur-md border border-blue-400/50 rounded-full px-6 py-3 mb-6">
-                    <p className="text-xl md:text-2xl font-bold text-blue-300 drop-shadow-lg" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                      Coming Soon
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div className="relative">
-            <Footer />
-          </div>
-        </div>
-
-        {/* Side Navigation Arrows */}
-        <button
-          onClick={() => prevProject && onNavigateToProject && onNavigateToProject(prevProject.id)}
-          disabled={!prevProject}
-          className={`fixed left-4 md:left-8 top-20 md:top-1/2 md:-translate-y-1/2 z-30 p-3 rounded-lg backdrop-blur-md transition-all ${prevProject ? 'bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:scale-110' : 'opacity-20 cursor-not-allowed'}`}
-          aria-label="Previous project"
-        >
-          <ChevronLeft size={24} />
-        </button>
-
-        <button
-          onClick={() => nextProject && onNavigateToProject && onNavigateToProject(nextProject.id)}
-          disabled={!nextProject}
-          className={`fixed right-4 md:right-8 top-20 md:top-1/2 md:-translate-y-1/2 z-30 p-3 rounded-lg backdrop-blur-md transition-all ${nextProject ? 'bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:scale-110' : 'opacity-20 cursor-not-allowed'}`}
-          aria-label="Next project"
-        >
-          <ChevronRight size={24} />
-        </button>
       </div>
     );
   }
@@ -362,24 +313,31 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
 
             {/* Right Column: Rocket Image */}
             <div className="relative flex items-center justify-center min-h-[700px]">
-              <div className="relative rounded-3xl p-8 flex items-center justify-center">
-                <img 
-                  src={project.image} 
-                  alt={project.name}
-                  className="max-w-full max-h-[700px] object-contain"
-                  style={{ 
-                    width: 'auto', 
-                    height: '700px',
-                    transform: `rotate(${rotationDegree}deg)`
-                  }}
-                />
-              </div>
+              {project.image === 'placeholder' ? (
+                <div className="w-full h-[420px] md:h-[700px] rounded-3xl border border-blue-600/20 bg-gradient-to-br from-gray-900/70 to-black/70 flex flex-col items-center justify-center gap-4 text-blue-500/60">
+                  <Rocket size={96} strokeWidth={1} aria-label="Rocket image placeholder" />
+                  <span className="text-sm uppercase tracking-widest text-gray-500" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Image coming soon</span>
+                </div>
+              ) : (
+                <div className="relative rounded-3xl p-8 flex items-center justify-center">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="max-w-full max-h-[700px] object-contain"
+                    style={{
+                      width: 'auto',
+                      height: '700px',
+                      transform: `rotate(${rotationDegree}deg)`
+                    }}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      <Footer 
+      <Footer
         onNavigateHome={onNavigateHome}
         onScrollToSection={onScrollToSection}
         onNavigateToRocketWiki={onNavigateToRocketWiki}

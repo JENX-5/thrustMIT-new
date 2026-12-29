@@ -1,29 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Rocket, Clock, Users, MapPin, ChevronRight, ArrowLeft, Gauge, Zap, Package, Layers, Settings } from 'lucide-react';
-import VarunaModal from './VarunaModal';
 
 const Projects = ({ onNavigateToProject }) => {
-  const [varunaModalOpen, setVarunaModalOpen] = useState(false);
-
   const projects = [
     {
       id: 'varuna',
-      name: 'Varuna', 
-      category: 'Current Project', 
-      description: "Varuna is thrustMIT's current flagship project, representing our next generation of high-power rocketry. Stay tuned for more updates as we push the boundaries of innovation and performance.",
-      image: 'question-mark', 
+      name: 'Varuna',
+      category: 'SRAD',
+      description: "Varuna is thrustMIT's current SRAD rocket project, powered by the Kali N3513 motor. It reached an altitude of 9,800 ft.",
+      image: 'placeholder',
       details: {
-        maxAltitude: 'TBA',
+        maxAltitude: '9,800 ft',
         duration: '2025-26',
-        motor: 'TBA',
+        motor: 'Kali N3513',
         payload: 'TBA',
-      },
-      comingSoon: true
+      }
     },
     {
       id: 'vayuvega',
-      name: 'Vayuvega', 
-      category: '30K COTS', 
+      name: 'Vayuvega',
+      category: '30K COTS',
       description: "Vayuvega was thrustMIT's latest project and second 30K COTS class rocket, launched at the 2025 IREC. Vayuvega achieved an apogee of 29,432 feet and was subsequently recovered with no damage to the airframe and systems. Vayuvega featured a payload experiment aiming to validate real-time visual tracking in extreme flight conditions, for which the team won the 2nd Place Prize in the SDL Payload Challenge.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/vayu.png',
       details: {
@@ -33,10 +29,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: 'Real-time 3D Visual Tracking System',
       }
     },
-    { 
+    {
       id: 'agniastra',
-      name: 'AgniAstra', 
-      category: '30K COTS', 
+      name: 'AgniAstra',
+      category: '30K COTS',
       description: "AgniAstra was thrustMIT's debut entry in the 2024 Spaceport America Cup under the 30K COTS category. Featuring a glass fibre and carbon fibre airframe with an Aluminium 6061 internal structure, it carried a CanSat payload to conduct real-time pose estimation via computer vision. The SRAD modular flight computer managed recovery, data logging, and telemetry.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/agni.png',
       details: {
@@ -46,10 +42,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: '3D Vision & Pose Estimation'
       }
     },
-    { 
+    {
       id: 'altair',
-      name: 'Altair', 
-      category: '10K COTS', 
+      name: 'Altair',
+      category: '10K COTS',
       description: "Altair was thrustMIT's 10K COTS submission to the 2023 Spaceport America Cup. The rocket featured leading-edge extended fins and crankshaft-airbrakes to optimize flow separation. Project Altair was our most accurate launch with a 0.51% percentage error in apogee, reaching 10,331 ft.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/altair.png',
       details: {
@@ -59,10 +55,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: '3-DoF Stewart Platform'
       }
     },
-    { 
+    {
       id: 'rayquaza',
-      name: 'Rayquaza', 
-      category: '10K COTS', 
+      name: 'Rayquaza',
+      category: '10K COTS',
       description: "Rayquaza was thrustMIT's 4th developed rocket and project entry to the 2022 Spaceport America Cup. Comprising a carbon fibre airframe and Aluminium 6063 internal structure, Project Rayquaza was our first ever rocket to reach 10,000 ft. Rayquaza came 4th in the James Barrowman Award with a percentage error of less than 0.3%.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/ray.png',
       details: {
@@ -72,10 +68,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: 'Acoustic Dampening of CNT'
       }
     },
-    { 
+    {
       id: 'phoenix',
-      name: 'Phoenix', 
-      category: '10K COTS', 
+      name: 'Phoenix',
+      category: '10K COTS',
       description: "Phoenix was thrustMIT's 3rd rocket and official entry to the 2021 Spaceport America Cup. With a carbon fibre airframe and glass fibre Avionics Bay, the rocket featured a functional payload experiment aiming to accurately measure and log vibrations experienced by a CanSat during flight using a piezoelectric transducer.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/pheo.png',
       details: {
@@ -85,10 +81,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: 'Piezo-Electric Device to detect Vibrations'
       }
     },
-    { 
+    {
       id: 'arya',
-      name: 'Arya', 
-      category: '10K COTS', 
+      name: 'Arya',
+      category: '10K COTS',
       description: "Arya, launched at the 2019 Spaceport America Cup, was our 2nd rocket made entirely out of carbon fibre with a target apogee of 3 km. It featured Aluminium 6061-T6 bulkheads and centering rings. The team successfully launched Lapwing II, a subscale rocket used to test recovery systems.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/arya.png',
       details: {
@@ -98,10 +94,10 @@ const Projects = ({ onNavigateToProject }) => {
         payload: 'Non-Newtonian Fluid Damper'
       }
     },
-    { 
+    {
       id: 'vyom',
-      name: 'Vyom', 
-      category: 'Debut Rocket', 
+      name: 'Vyom',
+      category: 'Debut Rocket',
       description: "Vyom was our first rocket, launched at the 2018 Spaceport America Cup. It featured a glass fibre airframe, couplers and fin attachments, and a nose tip made of ABS. It reached an apogee of 1.2 km. Project Vyom won the Best Debutant Award at the 2018 SA Cup.",
       image: 'https://pub-5e90a2f5e8c44905a47c1b15177024fe.r2.dev/public/projects/vyom.png',
       details: {
@@ -136,47 +132,24 @@ const Projects = ({ onNavigateToProject }) => {
           return (
             <div className={many ? 'grid md:grid-cols-2 lg:grid-cols-3 gap-8' : 'flex justify-center flex-wrap gap-8'}>
               {projects.map((project, i) => (
-                <div 
-                  key={i} 
-                  onClick={() => {
-                    if (project.comingSoon) {
-                      setVarunaModalOpen(true);
-                    } else {
-                      onNavigateToProject && onNavigateToProject(project.id);
-                    }
-                  }}
+                <div
+                  key={i}
+                  onClick={() => onNavigateToProject && onNavigateToProject(project.id)}
                   className={`${many ? '' : 'w-full sm:w-80 md:w-96'} group relative bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border border-gray-800/50 rounded-3xl overflow-hidden hover:border-blue-600/50 transition-all duration-500 cursor-pointer hover:scale-105 hover:shadow-2xl hover:shadow-blue-600/20`}
                 >
                   {/* Coming Soon Badge */}
-                  {project.comingSoon && (
-                    <div className="absolute top-4 right-4 z-10 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold tracking-wider" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                      Coming Soon
-                    </div>
-                  )}
-                  
                   {/* Image Container */}
                   <div className="relative h-64 flex items-center justify-center border-b border-gray-800/50 overflow-hidden">
-                    {project.image === 'question-mark' ? (
+                    {project.image === 'placeholder' ? (
                       <div className="relative flex items-center justify-center w-full h-full">
-                        {/* Animated background circles */}
                         <div className="absolute w-32 h-32 rounded-full bg-blue-600/10 blur-xl group-hover:bg-blue-600/20 transition-all duration-500" />
                         <div className="absolute w-40 h-40 rounded-full border-2 border-blue-600/20 group-hover:border-blue-600/40 transition-all duration-500 group-hover:scale-110" />
                         <div className="absolute w-48 h-48 rounded-full border border-blue-600/10 group-hover:border-blue-600/20 transition-all duration-500 group-hover:scale-125" />
-                        
-                        {/* Question mark */}
-                        <div className="relative">
-                          <div className="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-blue-600 group-hover:from-blue-300 group-hover:to-blue-500 transition-all duration-500 group-hover:scale-110" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                            ?
-                          </div>
-                          {/* Glow effect */}
-                          <div className="absolute inset-0 text-8xl font-black text-blue-600 blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                            ?
-                          </div>
-                        </div>
+                        <Rocket size={64} className="relative text-blue-500/70" aria-label="Rocket image placeholder" />
                       </div>
                     ) : (
-                      <img 
-                        src={project.image} 
+                      <img
+                        src={project.image}
                         alt={`${project.name} logo`}
                         className="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-500"
                       />
@@ -202,7 +175,7 @@ const Projects = ({ onNavigateToProject }) => {
                         </div>
                         <p className="text-sm font-bold" style={{ fontFamily: 'Rajdhani, sans-serif' }}>{project.details.maxAltitude}</p>
                       </div>
-                      
+
                       <div className="bg-white/5 border border-white/10 rounded-lg p-3">
                         <div className="flex items-center gap-1 text-blue-600 mb-1">
                           <Clock size={16} />
@@ -210,7 +183,7 @@ const Projects = ({ onNavigateToProject }) => {
                         </div>
                         <p className="text-sm font-bold" style={{ fontFamily: 'Rajdhani, sans-serif' }}>{project.details.duration}</p>
                       </div>
-                      
+
                       <div className="bg-white/5 border border-white/10 rounded-lg p-3">
                         <div className="flex items-center gap-1 text-blue-600 mb-1">
                           <Settings size={16} />
@@ -218,7 +191,7 @@ const Projects = ({ onNavigateToProject }) => {
                         </div>
                         <p className="text-xs font-bold" style={{ fontFamily: 'Rajdhani, sans-serif' }}>{project.details.motor}</p>
                       </div>
-                      
+
                       <div className="bg-white/5 border border-white/10 rounded-lg p-3">
                         <div className="flex items-center gap-1 text-blue-600 mb-1">
                           <Package size={16} />
@@ -230,16 +203,12 @@ const Projects = ({ onNavigateToProject }) => {
 
                     {/* Learn More Button */}
                     <div className="flex items-center justify-between">
-                      <button 
+                      <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (project.comingSoon) {
-                            setVarunaModalOpen(true);
-                          } else {
-                            onNavigateToProject && onNavigateToProject(project.id);
-                          }
-                        }} 
-                        className="flex items-center gap-2 text-blue-600 hover:text-blue-300 transition-colors group/btn" 
+                          onNavigateToProject && onNavigateToProject(project.id);
+                        }}
+                        className="flex items-center gap-2 text-blue-600 hover:text-blue-300 transition-colors group/btn"
                         style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 600 }}
                       >
                         <span>Learn More</span>
@@ -258,9 +227,6 @@ const Projects = ({ onNavigateToProject }) => {
           );
         })()}
       </div>
-
-      {/* Varuna Modal */}
-      <VarunaModal open={varunaModalOpen} onClose={() => setVarunaModalOpen(false)} />
     </section>
   );
 };
