@@ -6,14 +6,14 @@ const Projects = ({ onNavigateToProject }) => {
     {
       id: 'varuna',
       name: 'Varuna',
-      category: 'SRAD',
-      description: "Varuna is thrustMIT's current SRAD rocket project, powered by the Kali N3513 motor. It reached an altitude of 9,800 ft.",
-      image: 'placeholder',
+      category: '10k SRAD',
+      description: "Varuna is thrustMIT's 2026 IREC entry in the 10K SRAD Solids category. It is powered by the team's in-house Kali N-3513 solid motor and carries the S.A.M.Y.A. 3U CubeSat payload, a magnetic levitation experiment.",
+      image: '/images/varuna-mission-patch.webp',
       details: {
         maxAltitude: '9,800 ft',
         duration: '2025-26',
-        motor: 'Kali N3513',
-        payload: 'TBA',
+        motor: 'Kali N-3513',
+        payload: 'S.A.M.Y.A. 3U CubeSat',
       }
     },
     {

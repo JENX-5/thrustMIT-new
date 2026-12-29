@@ -7,21 +7,21 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
       id: 'varuna',
       name: 'Varuna',
       category: 'SRAD',
-      description: "Varuna is thrustMIT's current SRAD rocket project, powered by the Kali N3513 motor. It reached an altitude of 9,800 ft.",
-      image: 'placeholder',
+      description: "Varuna is thrustMIT's 2026 IREC entry in the 10K SRAD Solids category. It is powered by the team's in-house Kali N-3513 solid motor and carries the S.A.M.Y.A. 3U CubeSat payload, a magnetic levitation experiment.",
+      image: '/images/varuna-rocket.png',
       details: {
         maxAltitude: '9,800 ft',
         duration: '2025-26',
-        height: 'TBA',
-        diameter: 'TBA',
-        wetMass: 'TBA',
-        motor: 'Kali N3513',
-        payload: 'TBA',
-        totalLength: 'TBA',
-        totalDiameter: 'TBA',
-        totalWeight: 'TBA',
-        category: 'SRAD',
-        achievement: '9,800 ft altitude'
+        height: '2.85 m',
+        diameter: '154 mm fore / 128 mm aft',
+        wetMass: '36.8 kg',
+        motor: 'Kali N-3513 SRAD',
+        payload: 'S.A.M.Y.A. magnetic levitation experiment (3U CubeSat)',
+        totalLength: '2.85 m',
+        totalDiameter: '154 mm fore / 128 mm aft',
+        totalWeight: '36.8 kg',
+        category: '10K SRAD Solids',
+        achievement: 'Honorable Achievement Award - SDL Payload Challenge, Technical Engineering Excellence'
       }
     },
     {
@@ -196,6 +196,7 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
 
   // Determine rotation degree based on project name
   const getRotationDegree = (projectName) => {
+    if (projectName === 'Varuna') return 0;
     const reverseRotationProjects = ['Rayquaza', 'Arya', 'Vyom'];
     return reverseRotationProjects.includes(projectName) ? -90 : 90;
   };
@@ -313,12 +314,7 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
 
             {/* Right Column: Rocket Image */}
             <div className="relative flex items-center justify-center min-h-[700px]">
-              {project.image === 'placeholder' ? (
-                <div className="w-full h-[420px] md:h-[700px] rounded-3xl border border-blue-600/20 bg-gradient-to-br from-gray-900/70 to-black/70 flex flex-col items-center justify-center gap-4 text-blue-500/60">
-                  <Rocket size={96} strokeWidth={1} aria-label="Rocket image placeholder" />
-                  <span className="text-sm uppercase tracking-widest text-gray-500" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Image coming soon</span>
-                </div>
-              ) : (
+              {project.image ? (
                 <div className="relative rounded-3xl p-8 flex items-center justify-center">
                   <img
                     src={project.image}
@@ -330,6 +326,11 @@ const ProjectDetail = ({ Header, Footer, projectId, onNavigateHome, onNavigateTo
                       transform: `rotate(${rotationDegree}deg)`
                     }}
                   />
+                </div>
+              ) : (
+                <div className="w-full h-[420px] md:h-[700px] rounded-3xl border border-blue-600/20 bg-gradient-to-br from-gray-900/70 to-black/70 flex flex-col items-center justify-center gap-4 text-blue-500/60">
+                  <Rocket size={96} strokeWidth={1} aria-label="Rocket image placeholder" />
+                  <span className="text-sm uppercase tracking-widest text-gray-500" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Image coming soon</span>
                 </div>
               )}
             </div>
